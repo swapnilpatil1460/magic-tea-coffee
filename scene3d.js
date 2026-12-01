@@ -112,25 +112,26 @@
   }
 
   /**
-   * Procedural soft radial sprite for aromatic steam wisps
+   * Procedural soft wispy gradient sprite for gentle rising steam (no visible circles)
    */
   function createSteamSpriteTexture() {
     var canvas = document.createElement('canvas');
-    canvas.width = 128;
-    canvas.height = 128;
+    canvas.width = 256;
+    canvas.height = 256;
     var ctx = canvas.getContext('2d');
-    var rg = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
-    rg.addColorStop(0, 'rgba(255, 246, 234, 0.45)');
-    rg.addColorStop(0.45, 'rgba(255, 242, 224, 0.16)');
-    rg.addColorStop(1, 'rgba(255, 242, 224, 0)');
+    var rg = ctx.createRadialGradient(128, 128, 4, 128, 128, 124);
+    rg.addColorStop(0.0, 'rgba(255, 248, 238, 0.22)');
+    rg.addColorStop(0.35, 'rgba(255, 245, 232, 0.09)');
+    rg.addColorStop(0.7, 'rgba(255, 242, 224, 0.02)');
+    rg.addColorStop(1.0, 'rgba(255, 242, 224, 0)');
     ctx.fillStyle = rg;
-    ctx.fillRect(0, 0, 128, 128);
+    ctx.fillRect(0, 0, 256, 256);
     return new THREE.CanvasTexture(canvas);
   }
 
   /**
    * Kolhapuri / Maharashtrian Tambat hammered & chiseled brass bump texture:
-   * combines hand-hammered mathar dimples, temple-arch (kaman) border, and fine lathe grooves.
+   * fine micro-hammered mathar dimples, temple-arch (kaman) border, and lathe grooves.
    */
   function createKolhapuriBumpTexture() {
     var canvas = document.createElement('canvas');
@@ -140,57 +141,60 @@
     ctx.fillStyle = '#808080';
     ctx.fillRect(0, 0, 512, 256);
 
-    // Subtle hand-hammered mathar dimples across the brass belly
-    for (var i = 0; i < 420; i++) {
+    // Fine hand-hammered mathar micro-dimples (horizontally widened to offset UV aspect)
+    for (var i = 0; i < 650; i++) {
       var hx = Math.random() * 512;
-      var hy = 40 + Math.random() * 176;
-      var hr = 4 + Math.random() * 7;
-      var hg = ctx.createRadialGradient(hx, hy, 1, hx, hy, hr);
-      hg.addColorStop(0, 'rgba(98, 98, 98, 0.55)');
-      hg.addColorStop(0.75, 'rgba(150, 150, 150, 0.35)');
+      var hy = 34 + Math.random() * 188;
+      var hr = 2.4 + Math.random() * 3.4;
+      ctx.save();
+      ctx.translate(hx, hy);
+      ctx.scale(1.6, 0.72);
+      var hg = ctx.createRadialGradient(0, 0, 0.4, 0, 0, hr);
+      hg.addColorStop(0, 'rgba(104, 104, 104, 0.42)');
+      hg.addColorStop(0.75, 'rgba(146, 146, 146, 0.28)');
       hg.addColorStop(1, 'rgba(128, 128, 128, 0)');
       ctx.fillStyle = hg;
       ctx.beginPath();
-      ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+      ctx.arc(0, 0, hr, 0, Math.PI * 2);
       ctx.fill();
+      ctx.restore();
     }
 
     // Fine circumferential lathe lines
     for (var y = 0; y < 256; y += 3) {
-      var v = 120 + Math.floor(Math.random() * 18);
-      ctx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.38)';
+      var v = 122 + Math.floor(Math.random() * 14);
+      ctx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.32)';
       ctx.fillRect(0, y, 512, 1);
     }
 
     // Traditional Kolhapuri temple-arch (kaman) & diamond chaukadi engraved border band
     ctx.strokeStyle = '#d4d4d4';
-    ctx.lineWidth = 2.2;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.moveTo(0, 82);
-    ctx.lineTo(512, 82);
-    ctx.moveTo(0, 134);
-    ctx.lineTo(512, 134);
+    ctx.moveTo(0, 84);
+    ctx.lineTo(512, 84);
+    ctx.moveTo(0, 130);
+    ctx.lineTo(512, 130);
     ctx.stroke();
 
-    var arches = 16;
+    var arches = 18;
     var step = 512 / arches;
     for (var a = 0; a < arches; a++) {
       var x0 = a * step;
       var xm = x0 + step * 0.5;
-      ctx.strokeStyle = '#ececec';
-      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = '#e8e8e8';
+      ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.moveTo(x0, 126);
-      ctx.quadraticCurveTo(xm, 86, x0 + step, 126);
+      ctx.moveTo(x0, 124);
+      ctx.quadraticCurveTo(xm, 88, x0 + step, 124);
       ctx.stroke();
 
-      // Small chaukadi diamond motif inside each arch
-      ctx.fillStyle = '#e5e5e5';
+      ctx.fillStyle = '#e0e0e0';
       ctx.beginPath();
-      ctx.moveTo(xm, 102);
-      ctx.lineTo(xm + 5, 111);
-      ctx.lineTo(xm, 120);
-      ctx.lineTo(xm - 5, 111);
+      ctx.moveTo(xm, 103);
+      ctx.lineTo(xm + 4, 111);
+      ctx.lineTo(xm, 119);
+      ctx.lineTo(xm - 4, 111);
       ctx.closePath();
       ctx.fill();
     }
@@ -198,7 +202,7 @@
     var tex = new THREE.CanvasTexture(canvas);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 1);
+    tex.repeat.set(3, 1);
     return tex;
   }
 
@@ -216,28 +220,30 @@
   }
 
   /**
-   * Adds an ornate curved Maharashtrian brass handle (kadi) with lotus thumb rest
+   * Adds an ornate curved Maharashtrian brass handle (kadi) with lotus thumb rest.
+   * yOffset elevates the handle cleanly above the saucer/vati rim when nested.
    */
-  function addKolhapuriHandle(parent, sideSign, scale, goldMat, accentMat) {
+  function addKolhapuriHandle(parent, sideSign, scale, goldMat, accentMat, yOffset) {
     var s = sideSign >= 0 ? 1 : -1;
+    var yo = yOffset || 0;
     var handleCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(s * 0.68 * scale, 1.16 * scale, 0),
-      new THREE.Vector3(s * 1.06 * scale, 1.24 * scale, 0),
-      new THREE.Vector3(s * 1.14 * scale, 0.92 * scale, 0),
-      new THREE.Vector3(s * 0.95 * scale, 0.58 * scale, 0),
-      new THREE.Vector3(s * 0.64 * scale, 0.44 * scale, 0)
+      new THREE.Vector3(s * 0.72 * scale, (1.42 + yo) * scale, 0),
+      new THREE.Vector3(s * 1.08 * scale, (1.48 + yo) * scale, 0),
+      new THREE.Vector3(s * 1.14 * scale, (1.16 + yo) * scale, 0),
+      new THREE.Vector3(s * 0.94 * scale, (0.86 + yo) * scale, 0),
+      new THREE.Vector3(s * 0.67 * scale, (0.76 + yo) * scale, 0)
     ]);
     var handleMesh = new THREE.Mesh(
-      new THREE.TubeGeometry(handleCurve, 28, 0.048 * scale, 12, false),
+      new THREE.TubeGeometry(handleCurve, 28, 0.046 * scale, 12, false),
       goldMat
     );
     handleMesh.castShadow = true;
     parent.add(handleMesh);
 
     // Ornate lotus-bud thumb rest at upper arch
-    var bud = new THREE.Mesh(new THREE.SphereGeometry(0.068 * scale, 12, 10), accentMat);
+    var bud = new THREE.Mesh(new THREE.SphereGeometry(0.066 * scale, 12, 10), accentMat);
     bud.scale.set(1.15, 0.78, 0.9);
-    bud.position.set(s * 0.98 * scale, 1.27 * scale, 0);
+    bud.position.set(s * 1.00 * scale, (1.51 + yo) * scale, 0);
     parent.add(bud);
   }
 
@@ -352,8 +358,8 @@
     bellyRing.position.y = 0.58;
     tumblerGroup.add(bellyRing);
 
-    // Ornate curved Maharashtrian brass handle on +X (opposite pouring spout on -X)
-    addKolhapuriHandle(tumblerGroup, 1, 1.0, brassMat, darkBrassMat);
+    // Ornate curved Maharashtrian brass handle on +X (clears Vati rim cleanly above y=1.01)
+    addKolhapuriHandle(tumblerGroup, 1, 1.0, brassMat, darkBrassMat, 0.14);
 
     // Coffee surface inside Kolhapuri golden cup
     var tumLiquidMat = new THREE.MeshStandardMaterial({
@@ -373,7 +379,7 @@
     spoutMarker.position.set(-0.87, 1.70, 0.0);
     tumblerGroup.add(spoutMarker);
 
-    tumblerGroup.position.set(0, 0.14, 0);
+    tumblerGroup.position.set(0, 0.18, 0);
     root.add(tumblerGroup);
 
     return {
@@ -447,7 +453,7 @@
     kulhadGroup.add(cupRing);
 
     // Curved Maharashtrian handle on -X side (away from pouring kettle on right)
-    addKolhapuriHandle(kulhadGroup, -1, 0.84, brassMat, darkBrassMat);
+    addKolhapuriHandle(kulhadGroup, -1, 0.84, brassMat, darkBrassMat, -0.32);
 
     var kulLiquidMat = new THREE.MeshStandardMaterial({
       map: chaiFrothTex,
@@ -475,6 +481,7 @@
     frothRing.scale.set(1, 0.35, 1);
     kulhadGroup.add(frothRing);
 
+    kulhadGroup.position.x = -0.95;
     root.add(kulhadGroup);
 
     // --- GOLDEN KOLHAPURI CHAI KETTLE ---
@@ -534,7 +541,7 @@
     spoutMarker.position.set(-1.38, 1.26, 0);
     kettleGroup.add(spoutMarker);
 
-    kettleGroup.position.set(1.38, 0.05, -0.15);
+    kettleGroup.position.set(1.74, 0.05, -0.05);
     root.add(kettleGroup);
 
     return {
@@ -590,7 +597,7 @@
       metalness: 0.94,
       roughness: 0.16,
       bumpMap: kolhapuriTex,
-      bumpScale: 0.02,
+      bumpScale: 0.011,
       envMapIntensity: 1.5
     });
     var darkBrassMat = new THREE.MeshStandardMaterial({
@@ -645,25 +652,25 @@
     streamMesh.visible = false;
     stageGroup.add(streamMesh);
 
-    // Aromatic Steam Particles (rising softly above cup)
+    // Aromatic Steam Particles (large, soft wispy overlapping vapor)
     var steamTex = createSteamSpriteTexture();
-    var steamCount = 22;
+    var steamCount = 16;
     var steamPositions = new Float32Array(steamCount * 3);
     var steamSeeds = [];
     for (var i = 0; i < steamCount; i++) {
       steamSeeds.push({
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.35 + Math.random() * 0.35,
-        radius: 0.08 + Math.random() * 0.25
+        phase: (i / steamCount) * 2.6,
+        speed: 0.24 + (i % 4) * 0.05,
+        radius: 0.10 + (i % 3) * 0.08
       });
     }
     var steamGeo = new THREE.BufferGeometry();
     steamGeo.setAttribute('position', new THREE.BufferAttribute(steamPositions, 3));
     var steamMat = new THREE.PointsMaterial({
       map: steamTex,
-      size: 0.85,
+      size: 1.65,
       transparent: true,
-      opacity: 0.42,
+      opacity: 0.24,
       depthWrite: false,
       blending: THREE.AdditiveBlending
     });
@@ -724,17 +731,20 @@
       var isWide = window.innerWidth >= 900;
 
       // Smoothly glide rig from centered Hero (heroBlend=0) to right-aligned Ritual (heroBlend=1)
-      var targetX = isWide ? lerp(0.0, 1.32, state.heroBlend) : 0.0;
-      var targetY = isWide ? lerp(-0.18, -0.38, state.heroBlend) : lerp(-0.22, -0.78, state.heroBlend);
-      var targetScale = isWide ? lerp(0.95, 1.06, state.heroBlend) : lerp(0.76, 0.78, state.heroBlend);
+      var modeScaleAdj = state.mode === 'chai' ? 0.84 : 1.0;
+      var targetX = isWide ? lerp(state.mode === 'chai' ? -0.18 : 0.0, state.mode === 'chai' ? 1.18 : 1.32, state.heroBlend) : 0.0;
+      var targetY = isWide ? lerp(-0.18, -0.44, state.heroBlend) : lerp(-0.22, -0.78, state.heroBlend);
+      var targetScale = (isWide ? lerp(0.95, 1.06, state.heroBlend) : lerp(0.70, 0.72, state.heroBlend)) * modeScaleAdj;
 
       stageGroup.position.x = lerp(stageGroup.position.x, targetX, 0.12);
       stageGroup.position.y = lerp(stageGroup.position.y, targetY, 0.12);
       stageGroup.scale.setScalar(lerp(stageGroup.scale.x, targetScale, 0.12));
+      shadowPlane.scale.set(state.mode === 'chai' ? 1.55 : 1.0, 1.0, 1.0);
+      shadowPlane.position.x = state.mode === 'chai' ? 0.35 : 0.0;
 
       // Gentle breathing + mouse parallax
-      stageGroup.rotation.y = state.mouseX * 0.22 + Math.sin(t * 0.65) * 0.04;
-      stageGroup.rotation.x = state.mouseY * 0.08;
+      stageGroup.rotation.y = state.mouseX * 0.20 + Math.sin(t * 0.65) * 0.035;
+      stageGroup.rotation.x = state.mouseY * 0.07;
 
       var pourIntensity = 0;
 
@@ -744,12 +754,12 @@
         streamMat.color.set('#5a1e07');
         streamMat.emissive.set('#2c0a02');
 
-        // 4-step choreography across p (0..1): lift, shift right, and tilt so spout aligns over Davara center
-        var lift = smoothstep(0.16, 0.45, p) * 1.32 + smoothstep(0.45, 0.68, p) * 0.56 - smoothstep(0.84, 1.0, p) * 0.36;
-        var shiftX = smoothstep(0.16, 0.48, p) * 1.65 + smoothstep(0.48, 0.70, p) * 0.20;
-        var tilt = smoothstep(0.20, 0.46, p) * 0.64 + smoothstep(0.46, 0.70, p) * 0.24 - smoothstep(0.82, 1.0, p) * 0.54;
+        // 4-step choreography across p (0..1): lift cleanly above Vati before shifting/tilting
+        var lift = smoothstep(0.14, 0.40, p) * 1.44 + smoothstep(0.40, 0.68, p) * 0.56 - smoothstep(0.84, 1.0, p) * 0.36;
+        var shiftX = smoothstep(0.20, 0.50, p) * 1.72 + smoothstep(0.50, 0.70, p) * 0.16;
+        var tilt = smoothstep(0.22, 0.48, p) * 0.64 + smoothstep(0.48, 0.70, p) * 0.24 - smoothstep(0.82, 1.0, p) * 0.54;
 
-        coffeeRig.tumbler.position.set(shiftX, 0.14 + lift, 0);
+        coffeeRig.tumbler.position.set(shiftX, 0.18 + lift, 0);
         coffeeRig.tumbler.rotation.z = tilt;
 
         // Pour window (0.36 -> 0.84)
@@ -783,13 +793,14 @@
         streamMat.color.set('#d98d44');
         streamMat.emissive.set('#6e3a10');
 
-        // Kettle starts next to kulhad, lifts & tilts so spout centers above kulhad (-0.68)
-        var kLift = smoothstep(0.16, 0.46, p) * 1.12 + smoothstep(0.46, 0.72, p) * 0.44 - smoothstep(0.84, 1.0, p) * 0.28;
-        var kX = lerp(1.36, 1.18, smoothstep(0.16, 0.48, p));
-        var kTilt = smoothstep(0.20, 0.50, p) * 0.46 + smoothstep(0.50, 0.72, p) * 0.22 - smoothstep(0.82, 1.0, p) * 0.48;
+        // Maintain clear separation between saucer/cup (x = -0.95) and kettle (x = +1.74 -> +0.96)
+        // Lift kettle high above cup rim (y=1.22) BEFORE tilting in so spout and body never touch cup
+        var kLift = smoothstep(0.12, 0.38, p) * 1.48 + smoothstep(0.38, 0.72, p) * 0.42 - smoothstep(0.84, 1.0, p) * 0.34;
+        var kX = lerp(1.74, 0.96, smoothstep(0.24, 0.64, p));
+        var kTilt = smoothstep(0.24, 0.48, p) * 0.44 + smoothstep(0.48, 0.72, p) * 0.24 - smoothstep(0.82, 1.0, p) * 0.50;
 
-        chaiRig.kulhad.position.x = lerp(0.0, -0.68, smoothstep(0.0, 0.25, p) + (1 - state.heroBlend) * 0.35);
-        chaiRig.kettle.position.set(kX, 0.05 + kLift, -0.1);
+        chaiRig.kulhad.position.x = -0.95;
+        chaiRig.kettle.position.set(kX, 0.05 + kLift, -0.05);
         chaiRig.kettle.rotation.z = kTilt;
 
         pourIntensity = smoothstep(0.36, 0.46, p) * (1 - smoothstep(0.79, 0.88, p));
@@ -812,19 +823,19 @@
         }
       }
 
-      // Animate rising steam wisps above vessel
+      // Animate gentle rising steam wisps above vessel
       var posArr = steamGeo.attributes.position.array;
       var steamOriginX = state.mode === 'chai' ? chaiRig.kulhad.position.x : 0;
-      var steamOriginY = state.mode === 'chai' ? 1.15 : (p < 0.2 ? 1.8 : 0.85);
+      var steamOriginY = state.mode === 'chai' ? 1.25 : (p < 0.2 ? 1.85 : 0.90);
       for (var i = 0; i < steamCount; i++) {
         var s = steamSeeds[i];
-        var cycle = ((t * s.speed + s.phase) % 2.4) / 2.4; // 0..1
-        posArr[i * 3] = steamOriginX + Math.sin(t * 1.4 + s.phase) * s.radius * (0.4 + cycle);
-        posArr[i * 3 + 1] = steamOriginY + cycle * 1.55;
-        posArr[i * 3 + 2] = Math.cos(t * 1.1 + s.phase) * 0.16;
+        var cycle = ((t * s.speed + s.phase) % 2.6) / 2.6; // 0..1
+        posArr[i * 3] = steamOriginX + Math.sin(t * 1.1 + s.phase * 2.1) * s.radius * (0.5 + cycle);
+        posArr[i * 3 + 1] = steamOriginY + cycle * 1.45;
+        posArr[i * 3 + 2] = Math.cos(t * 0.9 + s.phase) * 0.14;
       }
       steamGeo.attributes.position.needsUpdate = true;
-      steamMat.opacity = lerp(0.46, 0.28, pourIntensity);
+      steamMat.opacity = lerp(0.28, 0.16, pourIntensity);
 
       renderer.render(scene, camera);
     }
