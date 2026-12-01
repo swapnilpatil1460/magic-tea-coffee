@@ -20,17 +20,17 @@
   "rituals": {
     "chai": {
       "label": "Magic Masala Chai",
-      "vessel": "Brass Kettle → Terracotta Kulhad",
+      "vessel": "Kolhapuri Brass Kettle → Golden Pela Cup",
       "steps": [
         {
           "num": "01",
-          "title": "Simmered in brass,\nas it always was.",
-          "desc": "Upper Assam leaf, crushed green cardamom, and warm ginger slow-steeped in heavy brass until the aroma fills the counter."
+          "title": "Simmered in gold-brass,\nKolhapuri style.",
+          "desc": "Upper Assam leaf, crushed green cardamom, and warm ginger slow-steeped and served in traditional Maharashtrian golden brass."
         },
         {
           "num": "02",
           "title": "First,\na slow tilt.",
-          "desc": "The kettle lifts above the clay kulhad. Height brings oxygen into the brew, waking the spice oils before the first drop lands."
+          "desc": "The hammered brass kettle lifts above the Kolhapuri cup. Height wakes the spice oils before the first golden drop lands."
         },
         {
           "num": "03",
@@ -40,23 +40,23 @@
         {
           "num": "04",
           "title": "Velvet froth,\nand warm silence.",
-          "desc": "Micro-foam crowns the kulhad rim. Consistent across every Magic franchise from dawn rush to midnight chai."
+          "desc": "Micro-foam crowns the engraved golden rim. Consistent across every Magic franchise from dawn rush to midnight chai."
         }
       ]
     },
     "coffee": {
       "label": "Magic Filter Coffee",
-      "vessel": "Brass Tumbler → Davara",
+      "vessel": "Kolhapuri Golden Pela → Brass Vati",
       "steps": [
         {
           "num": "01",
-          "title": "Served in brass,\nas it always was.",
-          "desc": "Tumbler and davara, piping hot to hold. 80:20 Coorg Arabica & chicory slow-dripped for rich, syrupy decoction."
+          "title": "Served in golden\nKolhapuri craft.",
+          "desc": "Hand-turned Maharashtrian golden brass cup and vati, piping hot to hold. 80:20 Coorg Arabica & chicory slow-dripped to perfection."
         },
         {
           "num": "02",
           "title": "First,\na slow tilt.",
-          "desc": "The tumbler is raised high above the davara. The higher the pull, the richer the crema and natural sweetness."
+          "desc": "The golden Kolhapuri cup lifts high above the vati bowl. The higher the pull, the richer the crema and natural sweetness."
         },
         {
           "num": "03",
@@ -66,7 +66,7 @@
         {
           "num": "04",
           "title": "Froth,\nand then silence.",
-          "desc": "A thick, golden honeycomb foam settles at the brim. Nothing added. Only pure Magic roast, pour, and patience."
+          "desc": "A thick, golden honeycomb foam settles at the beaded rim. Nothing added. Only pure Magic roast, pour, and patience."
         }
       ]
     }

@@ -129,50 +129,143 @@
   }
 
   /**
-   * Brushed metallic bump texture so brass catches realistic circumferential sheen
+   * Kolhapuri / Maharashtrian Tambat hammered & chiseled brass bump texture:
+   * combines hand-hammered mathar dimples, temple-arch (kaman) border, and fine lathe grooves.
    */
-  function createBrushedBumpTexture() {
+  function createKolhapuriBumpTexture() {
     var canvas = document.createElement('canvas');
-    canvas.width = 256;
+    canvas.width = 512;
     canvas.height = 256;
     var ctx = canvas.getContext('2d');
     ctx.fillStyle = '#808080';
-    ctx.fillRect(0, 0, 256, 256);
-    for (var y = 0; y < 256; y += 2) {
-      var v = 115 + Math.floor(Math.random() * 28);
-      ctx.fillStyle = 'rgb(' + v + ',' + v + ',' + v + ')';
-      ctx.fillRect(0, y, 256, 1);
+    ctx.fillRect(0, 0, 512, 256);
+
+    // Subtle hand-hammered mathar dimples across the brass belly
+    for (var i = 0; i < 420; i++) {
+      var hx = Math.random() * 512;
+      var hy = 40 + Math.random() * 176;
+      var hr = 4 + Math.random() * 7;
+      var hg = ctx.createRadialGradient(hx, hy, 1, hx, hy, hr);
+      hg.addColorStop(0, 'rgba(98, 98, 98, 0.55)');
+      hg.addColorStop(0.75, 'rgba(150, 150, 150, 0.35)');
+      hg.addColorStop(1, 'rgba(128, 128, 128, 0)');
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+      ctx.fill();
     }
+
+    // Fine circumferential lathe lines
+    for (var y = 0; y < 256; y += 3) {
+      var v = 120 + Math.floor(Math.random() * 18);
+      ctx.fillStyle = 'rgba(' + v + ',' + v + ',' + v + ',0.38)';
+      ctx.fillRect(0, y, 512, 1);
+    }
+
+    // Traditional Kolhapuri temple-arch (kaman) & diamond chaukadi engraved border band
+    ctx.strokeStyle = '#d4d4d4';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(0, 82);
+    ctx.lineTo(512, 82);
+    ctx.moveTo(0, 134);
+    ctx.lineTo(512, 134);
+    ctx.stroke();
+
+    var arches = 16;
+    var step = 512 / arches;
+    for (var a = 0; a < arches; a++) {
+      var x0 = a * step;
+      var xm = x0 + step * 0.5;
+      ctx.strokeStyle = '#ececec';
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(x0, 126);
+      ctx.quadraticCurveTo(xm, 86, x0 + step, 126);
+      ctx.stroke();
+
+      // Small chaukadi diamond motif inside each arch
+      ctx.fillStyle = '#e5e5e5';
+      ctx.beginPath();
+      ctx.moveTo(xm, 102);
+      ctx.lineTo(xm + 5, 111);
+      ctx.lineTo(xm, 120);
+      ctx.lineTo(xm - 5, 111);
+      ctx.closePath();
+      ctx.fill();
+    }
+
     var tex = new THREE.CanvasTexture(canvas);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 4);
+    tex.repeat.set(2, 1);
     return tex;
   }
 
   /**
-   * Builds the South Indian Brass Davara + Tumbler assembly
+   * Adds a ring of 3D Kolhapuri thushi / moti gold beads around a vessel neck or saucer rim
+   */
+  function addKolhapuriBeadRing(parent, radius, y, count, beadRadius, mat) {
+    var beadGeo = new THREE.SphereGeometry(beadRadius, 10, 8);
+    for (var i = 0; i < count; i++) {
+      var ang = (i / count) * Math.PI * 2;
+      var bead = new THREE.Mesh(beadGeo, mat);
+      bead.position.set(Math.cos(ang) * radius, y, Math.sin(ang) * radius);
+      parent.add(bead);
+    }
+  }
+
+  /**
+   * Adds an ornate curved Maharashtrian brass handle (kadi) with lotus thumb rest
+   */
+  function addKolhapuriHandle(parent, sideSign, scale, goldMat, accentMat) {
+    var s = sideSign >= 0 ? 1 : -1;
+    var handleCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(s * 0.68 * scale, 1.16 * scale, 0),
+      new THREE.Vector3(s * 1.06 * scale, 1.24 * scale, 0),
+      new THREE.Vector3(s * 1.14 * scale, 0.92 * scale, 0),
+      new THREE.Vector3(s * 0.95 * scale, 0.58 * scale, 0),
+      new THREE.Vector3(s * 0.64 * scale, 0.44 * scale, 0)
+    ]);
+    var handleMesh = new THREE.Mesh(
+      new THREE.TubeGeometry(handleCurve, 28, 0.048 * scale, 12, false),
+      goldMat
+    );
+    handleMesh.castShadow = true;
+    parent.add(handleMesh);
+
+    // Ornate lotus-bud thumb rest at upper arch
+    var bud = new THREE.Mesh(new THREE.SphereGeometry(0.068 * scale, 12, 10), accentMat);
+    bud.scale.set(1.15, 0.78, 0.9);
+    bud.position.set(s * 0.98 * scale, 1.27 * scale, 0);
+    parent.add(bud);
+  }
+
+  /**
+   * Builds the Golden Kolhapuri (Maharashtra-Style) Brass Vati + Pela Cup assembly
    */
   function buildCoffeeRig(brassMat, darkBrassMat, coffeeFrothTex) {
     var root = new THREE.Group();
 
-    // --- DAVARA (Wide lower bowl) ---
+    // --- KOLHAPURI VATI / TATTLI (Stepped pedestal brass saucer-bowl) ---
     var davaraGroup = new THREE.Group();
     var davPts = [
       new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.76, 0.0),
-      new THREE.Vector2(0.84, 0.06),
-      new THREE.Vector2(0.95, 0.22),
-      new THREE.Vector2(1.03, 0.56),
-      new THREE.Vector2(1.06, 0.84),
-      new THREE.Vector2(1.24, 0.94), // wide flared rim
-      new THREE.Vector2(1.25, 0.98),
-      new THREE.Vector2(1.18, 0.99),
-      new THREE.Vector2(0.98, 0.87),
-      new THREE.Vector2(0.94, 0.54),
-      new THREE.Vector2(0.82, 0.18),
-      new THREE.Vector2(0.68, 0.10),
-      new THREE.Vector2(0.0, 0.09)
+      new THREE.Vector2(0.68, 0.0),
+      new THREE.Vector2(0.75, 0.04),
+      new THREE.Vector2(0.64, 0.08),
+      new THREE.Vector2(0.78, 0.14), // stepped temple-foot pedestal
+      new THREE.Vector2(0.98, 0.34),
+      new THREE.Vector2(1.06, 0.62),
+      new THREE.Vector2(1.09, 0.84),
+      new THREE.Vector2(1.27, 0.95), // flared Kolhapuri rolled lip
+      new THREE.Vector2(1.28, 0.99),
+      new THREE.Vector2(1.20, 1.01),
+      new THREE.Vector2(0.99, 0.87),
+      new THREE.Vector2(0.95, 0.56),
+      new THREE.Vector2(0.83, 0.22),
+      new THREE.Vector2(0.68, 0.13),
+      new THREE.Vector2(0.0, 0.12)
     ];
     var davGeo = new THREE.LatheGeometry(davPts, 72);
     var davMesh = new THREE.Mesh(davGeo, brassMat);
@@ -180,20 +273,28 @@
     davMesh.receiveShadow = true;
     davaraGroup.add(davMesh);
 
-    // Liquid inside Davara (rises & turns golden frothy on pour)
+    // Kolhapuri beaded thushi collar + engraved waist ring around Vati
+    addKolhapuriBeadRing(davaraGroup, 1.075, 0.76, 36, 0.022, darkBrassMat);
+    var vatiRingGeo = new THREE.TorusGeometry(1.055, 0.015, 10, 64);
+    vatiRingGeo.rotateX(Math.PI / 2);
+    var vatiRing = new THREE.Mesh(vatiRingGeo, darkBrassMat);
+    vatiRing.position.y = 0.64;
+    davaraGroup.add(vatiRing);
+
+    // Liquid inside Vati (rises & turns golden frothy on pour)
     var davLiquidMat = new THREE.MeshStandardMaterial({
       map: coffeeFrothTex,
       roughness: 0.22,
       metalness: 0.06,
       color: new THREE.Color('#c8823c')
     });
-    var davLiquidGeo = new THREE.CircleGeometry(0.97, 64);
+    var davLiquidGeo = new THREE.CircleGeometry(0.92, 64);
     davLiquidGeo.rotateX(-Math.PI / 2);
     var davLiquid = new THREE.Mesh(davLiquidGeo, davLiquidMat);
     davLiquid.position.y = 0.34;
     davaraGroup.add(davLiquid);
 
-    // Froth ring foam inside Davara
+    // Froth ring foam inside Vati
     var frothRingGeo = new THREE.TorusGeometry(0.66, 0.12, 16, 48);
     frothRingGeo.rotateX(Math.PI / 2);
     var frothRingMat = new THREE.MeshStandardMaterial({
@@ -210,23 +311,26 @@
 
     root.add(davaraGroup);
 
-    // --- TUMBLER (Upper brass glass that lifts & tilts) ---
+    // --- GOLDEN KOLHAPURI PELA CUP (Kalash-waisted brass cup + beaded collar + handle) ---
     var tumblerGroup = new THREE.Group();
     var tumPts = [
       new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.56, 0.0),
-      new THREE.Vector2(0.61, 0.08),
-      new THREE.Vector2(0.66, 0.55),
-      new THREE.Vector2(0.73, 1.25),
-      new THREE.Vector2(0.78, 1.56),
-      new THREE.Vector2(0.90, 1.66), // rolled flared lip
-      new THREE.Vector2(0.91, 1.70),
-      new THREE.Vector2(0.84, 1.71),
+      new THREE.Vector2(0.50, 0.0),
+      new THREE.Vector2(0.55, 0.05),
+      new THREE.Vector2(0.45, 0.11), // stepped pedestal waist
+      new THREE.Vector2(0.60, 0.22),
+      new THREE.Vector2(0.73, 0.56), // rounded Kolhapuri kalash belly
+      new THREE.Vector2(0.67, 1.06), // gentle concave waist
+      new THREE.Vector2(0.72, 1.38),
+      new THREE.Vector2(0.77, 1.56),
+      new THREE.Vector2(0.92, 1.68), // flared drinking lip
+      new THREE.Vector2(0.93, 1.72),
+      new THREE.Vector2(0.85, 1.73),
       new THREE.Vector2(0.71, 1.57),
-      new THREE.Vector2(0.65, 1.20),
-      new THREE.Vector2(0.58, 0.55),
-      new THREE.Vector2(0.52, 0.11),
-      new THREE.Vector2(0.0, 0.10)
+      new THREE.Vector2(0.64, 1.15),
+      new THREE.Vector2(0.66, 0.56),
+      new THREE.Vector2(0.52, 0.15),
+      new THREE.Vector2(0.0, 0.14)
     ];
     var tumGeo = new THREE.LatheGeometry(tumPts, 72);
     var tumMesh = new THREE.Mesh(tumGeo, brassMat);
@@ -234,29 +338,39 @@
     tumMesh.receiveShadow = true;
     tumblerGroup.add(tumMesh);
 
-    // Subtle decorative engraved rings around tumbler waist
-    var ringGeo = new THREE.TorusGeometry(0.735, 0.013, 10, 64);
+    // Kolhapuri 3D beaded thushi neck collar + engraved gold bands
+    addKolhapuriBeadRing(tumblerGroup, 0.715, 1.32, 32, 0.022, darkBrassMat);
+    var ringGeo = new THREE.TorusGeometry(0.685, 0.015, 10, 64);
     ringGeo.rotateX(Math.PI / 2);
     var ring1 = new THREE.Mesh(ringGeo, darkBrassMat);
-    ring1.position.y = 1.26;
+    ring1.position.y = 1.18;
     tumblerGroup.add(ring1);
 
-    // Coffee surface inside tumbler
+    var bellyRingGeo = new THREE.TorusGeometry(0.73, 0.014, 10, 64);
+    bellyRingGeo.rotateX(Math.PI / 2);
+    var bellyRing = new THREE.Mesh(bellyRingGeo, darkBrassMat);
+    bellyRing.position.y = 0.58;
+    tumblerGroup.add(bellyRing);
+
+    // Ornate curved Maharashtrian brass handle on +X (opposite pouring spout on -X)
+    addKolhapuriHandle(tumblerGroup, 1, 1.0, brassMat, darkBrassMat);
+
+    // Coffee surface inside Kolhapuri golden cup
     var tumLiquidMat = new THREE.MeshStandardMaterial({
       map: coffeeFrothTex,
       roughness: 0.25,
       metalness: 0.05,
       color: new THREE.Color('#eab068')
     });
-    var tumLiquidGeo = new THREE.CircleGeometry(0.70, 48);
+    var tumLiquidGeo = new THREE.CircleGeometry(0.67, 48);
     tumLiquidGeo.rotateX(-Math.PI / 2);
     var tumLiquid = new THREE.Mesh(tumLiquidGeo, tumLiquidMat);
     tumLiquid.position.y = 1.53;
     tumblerGroup.add(tumLiquid);
 
-    // Pour spout marker on left edge of tumbler rim (-X side when tilted left)
+    // Pour spout marker on left edge of cup rim (-X side when tilted left)
     var spoutMarker = new THREE.Object3D();
-    spoutMarker.position.set(-0.85, 1.68, 0.0);
+    spoutMarker.position.set(-0.87, 1.70, 0.0);
     tumblerGroup.add(spoutMarker);
 
     tumblerGroup.position.set(0, 0.14, 0);
@@ -275,52 +389,65 @@
   }
 
   /**
-   * Builds the Traditional Brass Chai Kettle + Terracotta Kulhad assembly
+   * Builds the Golden Kolhapuri Brass Chai Kettle + Golden Kolhapuri Cup & Saucer assembly
    */
   function buildChaiRig(brassMat, darkBrassMat, chaiFrothTex) {
     var root = new THREE.Group();
 
-    // --- TERRACOTTA KULHAD + BRASS COASTER ---
+    // --- GOLDEN KOLHAPURI AMRITTULYA CUP & SAUCER ---
     var kulhadGroup = new THREE.Group();
 
-    // Coaster plate
+    // Ornate stepped Kolhapuri brass saucer (tattli)
     var coasterPts = [
       new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.85, 0.0),
-      new THREE.Vector2(0.95, 0.06),
-      new THREE.Vector2(0.98, 0.09),
-      new THREE.Vector2(0.80, 0.08),
-      new THREE.Vector2(0.0, 0.06)
+      new THREE.Vector2(0.84, 0.0),
+      new THREE.Vector2(0.98, 0.07),
+      new THREE.Vector2(1.06, 0.13),
+      new THREE.Vector2(1.04, 0.16),
+      new THREE.Vector2(0.86, 0.10),
+      new THREE.Vector2(0.56, 0.09),
+      new THREE.Vector2(0.0, 0.08)
     ];
-    var coaster = new THREE.Mesh(new THREE.LatheGeometry(coasterPts, 64), darkBrassMat);
+    var coaster = new THREE.Mesh(new THREE.LatheGeometry(coasterPts, 64), brassMat);
+    coaster.castShadow = true;
+    coaster.receiveShadow = true;
     kulhadGroup.add(coaster);
+    addKolhapuriBeadRing(kulhadGroup, 1.02, 0.14, 34, 0.017, darkBrassMat);
 
-    // Clay material for traditional Kulhad
-    var clayMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#c2613a'),
-      roughness: 0.82,
-      metalness: 0.03
-    });
+    // Golden Kolhapuri Brass Chai Cup (Kalash curve + stepped foot + flared rim)
     var kulPts = [
-      new THREE.Vector2(0.0, 0.08),
-      new THREE.Vector2(0.46, 0.08),
-      new THREE.Vector2(0.54, 0.25),
-      new THREE.Vector2(0.58, 0.48),
-      new THREE.Vector2(0.55, 0.51),
-      new THREE.Vector2(0.60, 0.56),
-      new THREE.Vector2(0.71, 0.92),
-      new THREE.Vector2(0.76, 1.12),
-      new THREE.Vector2(0.79, 1.15),
-      new THREE.Vector2(0.73, 1.16),
-      new THREE.Vector2(0.65, 0.90),
-      new THREE.Vector2(0.52, 0.48),
-      new THREE.Vector2(0.41, 0.16),
-      new THREE.Vector2(0.0, 0.15)
+      new THREE.Vector2(0.0, 0.09),
+      new THREE.Vector2(0.46, 0.09),
+      new THREE.Vector2(0.52, 0.14),
+      new THREE.Vector2(0.41, 0.20), // stepped pedestal waist
+      new THREE.Vector2(0.58, 0.34),
+      new THREE.Vector2(0.68, 0.56), // rounded Kolhapuri kalash belly
+      new THREE.Vector2(0.62, 0.86),
+      new THREE.Vector2(0.69, 1.06),
+      new THREE.Vector2(0.82, 1.18), // flared drinking lip
+      new THREE.Vector2(0.83, 1.21),
+      new THREE.Vector2(0.75, 1.22),
+      new THREE.Vector2(0.63, 1.05),
+      new THREE.Vector2(0.57, 0.82),
+      new THREE.Vector2(0.60, 0.54),
+      new THREE.Vector2(0.46, 0.22),
+      new THREE.Vector2(0.0, 0.20)
     ];
-    var kulhad = new THREE.Mesh(new THREE.LatheGeometry(kulPts, 64), clayMat);
+    var kulhad = new THREE.Mesh(new THREE.LatheGeometry(kulPts, 72), brassMat);
     kulhad.castShadow = true;
     kulhad.receiveShadow = true;
     kulhadGroup.add(kulhad);
+
+    // Kolhapuri beaded collar & engraved waist bands on the golden chai cup
+    addKolhapuriBeadRing(kulhadGroup, 0.65, 0.94, 28, 0.019, darkBrassMat);
+    var cupRingGeo = new THREE.TorusGeometry(0.682, 0.014, 10, 64);
+    cupRingGeo.rotateX(Math.PI / 2);
+    var cupRing = new THREE.Mesh(cupRingGeo, darkBrassMat);
+    cupRing.position.y = 0.58;
+    kulhadGroup.add(cupRing);
+
+    // Curved Maharashtrian handle on -X side (away from pouring kettle on right)
+    addKolhapuriHandle(kulhadGroup, -1, 0.84, brassMat, darkBrassMat);
 
     var kulLiquidMat = new THREE.MeshStandardMaterial({
       map: chaiFrothTex,
@@ -328,13 +455,13 @@
       metalness: 0.04,
       color: new THREE.Color('#df9951')
     });
-    var kulLiquidGeo = new THREE.CircleGeometry(0.69, 48);
+    var kulLiquidGeo = new THREE.CircleGeometry(0.58, 48);
     kulLiquidGeo.rotateX(-Math.PI / 2);
     var kulLiquid = new THREE.Mesh(kulLiquidGeo, kulLiquidMat);
-    kulLiquid.position.y = 0.52;
+    kulLiquid.position.y = 0.54;
     kulhadGroup.add(kulLiquid);
 
-    var frothRingGeo = new THREE.TorusGeometry(0.44, 0.09, 14, 42);
+    var frothRingGeo = new THREE.TorusGeometry(0.42, 0.085, 14, 42);
     frothRingGeo.rotateX(Math.PI / 2);
     var frothRingMat = new THREE.MeshStandardMaterial({
       color: '#f7d8a8',
@@ -344,13 +471,13 @@
       opacity: 0.0
     });
     var frothRing = new THREE.Mesh(frothRingGeo, frothRingMat);
-    frothRing.position.y = 1.03;
+    frothRing.position.y = 1.07;
     frothRing.scale.set(1, 0.35, 1);
     kulhadGroup.add(frothRing);
 
     root.add(kulhadGroup);
 
-    // --- BRASS CHAI KETTLE ---
+    // --- GOLDEN KOLHAPURI CHAI KETTLE ---
     var kettleGroup = new THREE.Group();
     var bodyPts = [
       new THREE.Vector2(0.0, 0.0),
@@ -363,12 +490,13 @@
       new THREE.Vector2(0.58, 1.32),
       new THREE.Vector2(0.32, 1.44),
       new THREE.Vector2(0.08, 1.48),
-      new THREE.Vector2(0.14, 1.62), // lid knob
+      new THREE.Vector2(0.14, 1.62), // lotus lid knob
       new THREE.Vector2(0.0, 1.65)
     ];
     var kettleBody = new THREE.Mesh(new THREE.LatheGeometry(bodyPts, 64), brassMat);
     kettleBody.castShadow = true;
     kettleGroup.add(kettleBody);
+    addKolhapuriBeadRing(kettleGroup, 0.69, 1.17, 28, 0.020, darkBrassMat);
 
     // Gooseneck spout pointing toward -X
     var spoutCurve = new THREE.CatmullRomCurve3([
@@ -432,7 +560,7 @@
       renderer.outputColorSpace = THREE.SRGBColorSpace;
     }
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.14;
+    renderer.toneMappingExposure = 1.18;
 
     var scene = new THREE.Scene();
     var envTex = createStudioEnvTexture();
@@ -443,33 +571,33 @@
     camera.lookAt(0, 1.05, 0);
 
     // Studio warm key + cool rim lighting
-    scene.add(new THREE.AmbientLight('#ffe8cb', 0.45));
-    var keyLight = new THREE.DirectionalLight('#fff2db', 2.4);
+    scene.add(new THREE.AmbientLight('#ffe8cb', 0.5));
+    var keyLight = new THREE.DirectionalLight('#fff4df', 2.5);
     keyLight.position.set(4.5, 7.5, 5.5);
     scene.add(keyLight);
 
-    var rimLight = new THREE.DirectionalLight('#ffb86b', 1.6);
+    var rimLight = new THREE.DirectionalLight('#ffd180', 1.7);
     rimLight.position.set(-5.0, 4.0, -3.5);
     scene.add(rimLight);
 
-    var fillLight = new THREE.PointLight('#ff9442', 1.2, 16);
+    var fillLight = new THREE.PointLight('#ff9f45', 1.3, 16);
     fillLight.position.set(0, 1.2, 4.2);
     scene.add(fillLight);
 
-    var bumpedTex = createBrushedBumpTexture();
+    var kolhapuriTex = createKolhapuriBumpTexture();
     var brassMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#e6ae4c'),
-      metalness: 0.92,
-      roughness: 0.21,
-      bumpMap: bumpedTex,
-      bumpScale: 0.008,
-      envMapIntensity: 1.35
+      color: new THREE.Color('#f4c45c'),
+      metalness: 0.94,
+      roughness: 0.16,
+      bumpMap: kolhapuriTex,
+      bumpScale: 0.02,
+      envMapIntensity: 1.5
     });
     var darkBrassMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#b67828'),
-      metalness: 0.88,
-      roughness: 0.28,
-      envMapIntensity: 1.15
+      color: new THREE.Color('#cf9334'),
+      metalness: 0.91,
+      roughness: 0.22,
+      envMapIntensity: 1.25
     });
 
     var coffeeFrothTex = createFrothTexture('#ba6f2b', '#f2cf94', 'rgba(92, 44, 14, 0.35)');
@@ -666,8 +794,8 @@
 
         pourIntensity = smoothstep(0.36, 0.46, p) * (1 - smoothstep(0.79, 0.88, p));
         var cFill = smoothstep(0.38, 0.86, p);
-        chaiRig.kulLiquid.position.y = lerp(0.50, 1.02, cFill);
-        chaiRig.kulLiquid.scale.setScalar(lerp(0.82, 1.03, cFill));
+        chaiRig.kulLiquid.position.y = lerp(0.54, 1.06, cFill);
+        chaiRig.kulLiquid.scale.setScalar(lerp(0.86, 1.02, cFill));
         chaiRig.frothRingMat.opacity = smoothstep(0.70, 0.94, p) * 0.94;
         chaiRig.frothRing.position.y = chaiRig.kulLiquid.position.y + 0.015;
 
