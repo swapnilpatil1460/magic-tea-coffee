@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic Tea &amp; Coffee — Crafted in Brass, Brewed Across 45+ Franchises</title>
+  <meta name="description" content="Magic Tea & Coffee Company — Authentic South Indian filter coffee & slow-simmered masala chai crafted in brass across 45+ thriving franchises nationwide." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./assets/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Floating Glass Header -->
+  <header id="topNav">
+    <a href="#ritualStage" class="brand-mark" aria-label="Magic Tea and Coffee Home">
+      <span class="brand-emblem">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6Z" />
+          <path d="M16 12h2a2 2 0 0 1 0 4h-2" />
+          <path d="M8 6c0-1.5 1.2-2 1.2-3.5M12 6c0-1.5 1.2-2 1.2-3.5" />
+        </svg>
+      </span>
+      <span class="brand-wordmark">
+        <strong id="navBrandName">MAGIC</strong>
+        <span>TEA &amp; COFFEE</span>
+      </span>
+    </a>
+
+    <nav class="nav-pill" aria-label="Primary Navigation">
+      <a href="#ritualStage" class="nav-link active" data-section="ritualStage">The Ritual</a>
+      <a href="#packsSection" class="nav-link" data-section="packsSection">The Packs</a>
+      <a href="#franchisesSection" class="nav-link" data-section="franchisesSection">Franchises</a>
+      <a href="#partnerSection" class="nav-link" data-section="partnerSection">Partner</a>
+    </nav>
+  </header>
+
+  <!-- ACT 1: Estate Dawn Intro Overlay -->
+  <section id="introOverlay" aria-label="Estate Welcome Intro">
+    <img src="./assets/estate-intro.jpg" alt="Misty Indian tea gardens and coffee hills at dawn" class="intro-bg" />
+    <div class="intro-vignette"></div>
+
+    <!-- Foreground botanical leaf & coffee cherry clusters that part outward -->
+    <svg class="fg-leaf fg-leaf-left" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+      <path d="M-20 350 C40 210 140 160 250 110 C190 190 130 260 55 350 Z" fill="#173818" />
+      <path d="M40 350 C95 230 210 185 335 168 C255 245 170 295 100 350 Z" fill="#234f21" />
+      <path d="M10 260 C75 145 160 100 228 45 C195 135 135 205 65 280 Z" fill="#2f6928" />
+      <circle cx="195" cy="188" r="14" fill="#9a1d1d" />
+      <circle cx="222" cy="176" r="11" fill="#c02727" />
+      <circle cx="176" cy="210" r="12" fill="#7d1515" />
+    </svg>
+
+    <svg class="fg-leaf fg-leaf-right" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+      <path d="M440 350 C380 210 280 160 170 110 C230 190 290 260 365 350 Z" fill="#173818" />
+      <path d="M380 350 C325 230 210 185 85 168 C165 245 250 295 320 350 Z" fill="#234f21" />
+      <path d="M410 260 C345 145 260 100 192 45 C225 135 285 205 355 280 Z" fill="#2f6928" />
+      <circle cx="215" cy="192" r="13" fill="#a82020" />
+      <circle cx="190" cy="174" r="10" fill="#cf2c2c" />
+    </svg>
+
+    <div class="intro-center">
+      <p class="intro-eyebrow" id="introEyebrow">FROM INDIAN ESTATES TO YOUR CUP</p>
+      <svg class="intro-crest" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="crestGold" x1="10" y1="10" x2="78" y2="78" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFE6A8" />
+            <stop offset="0.55" stop-color="#D7943E" />
+            <stop offset="1" stop-color="#8A4B16" />
+          </linearGradient>
+        </defs>
+        <path d="M36 16c-5 7 9 11 4 19M48 12c-5 8 10 12 4 21" stroke="url(#crestGold)" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M24 41h40l-4 22a6 6 0 0 1-6 5H34a6 6 0 0 1-6-5l-4-22Z" fill="url(#crestGold)" />
+        <ellipse cx="44" cy="41" rx="20" ry="5" fill="#FBE6B8" />
+        <path d="M18 66h52l-3 9a6 6 0 0 1-6 4H27a6 6 0 0 1-6-4l-3-9Z" fill="url(#crestGold)" stroke="#3b1908" stroke-width="1.2" />
+      </svg>
+      <h1 class="intro-brand">MAGIC</h1>
+      <p class="intro-subbrand">TEA &amp; COFFEE COMPANY</p>
+      <p class="intro-tagline" id="introTagline">Rooted in heritage, brewed across 45+ franchises.</p>
+    </div>
+
+    <button id="skipIntroBtn" class="skip-intro-btn" type="button">Skip Intro</button>
+  </section>
+
+  <!-- Liquid Drip Wipe Curtain -->
+  <div id="dripCurtain" aria-hidden="true">
+    <svg viewBox="0 0 1440 1100" preserveAspectRatio="none">
+      <path fill="#1e0d06" d="M0,0 H1440 V820 C1390,940 1330,940 1300,835 C1270,730 1210,730 1180,885 C1150,1040 1070,1040 1040,860 C1010,680 940,680 910,910 C880,1080 800,1080 770,845 C740,630 660,630 630,875 C600,1050 510,1050 480,840 C450,650 370,650 340,900 C310,1070 230,1070 200,850 C170,680 100,680 70,890 C40,1030 10,960 0,850 Z" />
+    </svg>
+  </div>
+
+  <main>
+    <!-- ACT 2 + 3: Unified Sticky 3D Pour Ritual -->
+    <section id="ritualStage" aria-label="3D Brewing Ritual">
+      <div class="ritual-sticky">
+        <div class="ritual-ambient"></div>
+
+        <!-- Iconic Top Dark Drip Backdrop Rim from Hero -->
+        <div id="heroTopDrip" aria-hidden="true">
+          <svg viewBox="0 0 1440 520" preserveAspectRatio="none">
+            <path fill="#1c0b05" d="M0,0 H1440 V260 C1400,260 1385,375 1352,375 C1318,375 1308,240 1272,240 C1235,240 1226,445 1190,445 C1154,445 1144,230 1108,230 C1072,230 1062,360 1026,360 C990,360 980,250 944,250 C908,250 898,420 862,420 C826,420 815,240 778,240 C742,240 730,310 695,310 C660,310 648,240 612,240 C576,240 564,430 528,430 C492,430 482,255 446,255 C410,255 400,365 364,365 C328,365 318,235 282,235 C246,235 236,445 200,445 C164,445 154,245 118,245 C82,245 72,375 36,375 C12,375 0,295 0,295 Z" />
+          </svg>
+        </div>
+
+        <!-- Three.js 3D Brass Tumbler / Kettle Canvas -->
+        <canvas id="ritualCanvas"></canvas>
+
+        <!-- Hero Overlay (Shown at top of ritual) -->
+        <div id="heroOverlay">
+          <div class="hero-split-words">
+            <span class="hero-word">Magic</span>
+            <span class="hero-word italic">Tea &amp; Coffee</span>
+          </div>
+
+          <div class="hero-bottom-bar">
+            <p class="hero-caption">
+              Slow-dripped Coorg decoction &amp; spice-simmered Assam chai, served in brass across every Magic franchise.
+            </p>
+
+            <div class="hero-mode-hint" role="group" aria-label="Select 3D Drink Ritual">
+              <button type="button" class="mode-btn active" data-ritual-mode="coffee">Filter Coffee</button>
+              <button type="button" class="mode-btn" data-ritual-mode="chai">Masala Chai</button>
+            </div>
+
+            <div class="hero-stat-callout">
+              <span class="hero-stat-num" id="heroStatCount">45+</span>
+              <span class="hero-stat-label">FRANCHISES<br />ACROSS INDIA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll-Pinned 4-Step Left Copy & Tick Ruler -->
+        <div id="stepsOverlay">
+          <div class="ritual-copy-col">
+            <div class="ritual-mode-bar" role="group" aria-label="Switch 3D Ritual Beverage">
+              <button type="button" class="ritual-mode-pill active" data-ritual-mode="coffee">Filter Coffee</button>
+              <button type="button" class="ritual-mode-pill" data-ritual-mode="chai">Masala Chai</button>
+            </div>
+
+            <h2 class="ritual-heading" id="ritualStepTitle">Served in brass,&#10;as it always was.</h2>
+            <p class="ritual-desc" id="ritualStepDesc">Tumbler and davara, piping hot to hold. 80:20 Coorg Arabica &amp; chicory slow-dripped for rich, syrupy decoction.</p>
+
+            <div class="tick-ruler-wrap">
+              <div class="tick-ruler" id="tickRuler" aria-label="Pouring ritual progress scrub bar">
+                <div class="tick-progress-line" id="tickProgressLine"></div>
+              </div>
+              <div class="tick-step-dots">
+                <button type="button" class="tick-step-btn active" data-step="0">01</button>
+                <button type="button" class="tick-step-btn" data-step="1">02</button>
+                <button type="button" class="tick-step-btn" data-step="2">03</button>
+                <button type="button" class="tick-step-btn" data-step="3">04</button>
+              </div>
+            </div>
+
+            <div class="ritual-counter">
+              <strong id="ritualCurrentNum">01</strong> / <span>04</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scroll-cue" id="scrollCue">Scroll to pour ↓</div>
+      </div>
+    </section>
+
+    <!-- ACT 4: Bright Cream Gallery — The Packs -->
+    <section id="packsSection" aria-label="Magic Tea and Coffee Retail Packs">
+      <canvas id="packsCanvas"></canvas>
+
+      <div class="packs-inner">
+        <div class="packs-header">
+          <h2 class="packs-title">Take the <em>ritual</em> home.</h2>
+          <div class="packs-cta-row">
+            <button type="button" id="openOrderModalBtn" class="btn-dark-pill">Buy / Bulk Enquiry</button>
+          </div>
+        </div>
+
+        <div class="packs-stage">
+          <div class="pack-specs-col" id="packSpecsCol">
+            <div class="spec-item">
+              <div class="spec-label">Origin</div>
+              <div class="spec-val" id="specOrigin">Coorg &amp; Chikmagalur Estates</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Craft Roast</div>
+              <div class="spec-val" id="specRoast">Medium-Dark Artisanal Roast</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">Tasting Notes</div>
+              <div class="spec-val" id="specNotes">Caramel, roasted hazelnut, dark cacao finish</div>
+            </div>
+          </div>
+
+          <div class="pack-visual-wrap" id="packTiltArea">
+            <img src="./assets/pack-coffee.jpg" alt="Magic Filter Coffee Reserve Pack" class="pack-image" id="packActiveImg" />
+          </div>
+
+          <div class="pack-price-col">
+            <span class="pack-badge" id="packBadge">SIGNATURE BREW</span>
+            <h3 class="pack-name" id="packName">Magic Filter Coffee Reserve</h3>
+            <p class="pack-subtitle" id="packSubtitle">80% Coorg Arabica · 20% Roasted Chicory</p>
+            <div class="pack-price-line">
+              <span class="pack-price" id="packPrice">₹449</span>
+              <span class="pack-weight" id="packWeight">/ 500 g</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pack-switcher" id="packSwitcher" role="tablist" aria-label="Select Signature Blend"></div>
+      </div>
+    </section>
+
+    <!-- ACT 5: Expanding Portal, Origin Story & Franchise Locator -->
+    <section id="franchisesSection" aria-label="Estates and Franchise Network">
+      <div class="portal-intro-header">
+        <h2 class="portal-heading">From our estates to <em>45+ cities.</em></h2>
+        <p class="portal-eyebrow" id="portalEyebrow">COORG · UPPER ASSAM · PAN INDIA FRANCHISES</p>
+      </div>
+
+      <!-- Expanding Arched Portal -->
+      <div class="portal-stage" id="portalStage">
+        <div id="portalFrame">
+          <img src="./assets/franchise-cafe.jpg" alt="Magic Tea and Coffee Signature Franchise Café" />
+          <div class="portal-gradient"></div>
+
+          <!-- Rotating Circular Heritage & Franchise Stamp -->
+          <div class="stamp-badge" aria-hidden="true">
+            <svg class="stamp-ring" viewBox="0 0 140 140">
+              <defs>
+                <path id="stampTextCircle" d="M 70, 70 m -54, 0 a 54,54 0 1,1 108,0 a 54,54 0 1,1 -108,0" />
+              </defs>
+              <circle cx="70" cy="70" r="66" fill="rgba(18, 9, 5, 0.72)" stroke="#eab864" stroke-width="1.2" />
+              <text fill="#fde68a" font-size="8.4" font-weight="700" letter-spacing="2.3">
+                <textPath href="#stampTextCircle">45+ FRANCHISES • CRAFTED IN BRASS • MAGIC TEA &amp; COFFEE •</textPath>
+              </text>
+            </svg>
+            <div class="stamp-center-img">
+              <img src="./assets/estate-shade.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stacked Origin & Scale Story -->
+      <div class="story-band">
+        <div class="story-tabs" id="storyTabs"></div>
+        <div class="story-photo-stack" id="storyPhotoStack"></div>
+      </div>
+
+      <!-- Franchise Footprint Metrics -->
+      <div class="stats-strip" id="statsStrip">
+        <div class="stat-box">
+          <div class="stat-val" id="statFranchises">45+</div>
+          <div class="stat-key">Active Franchises</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statCities">18</div>
+          <div class="stat-key">Cities Across India</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statCups">2.4M+</div>
+          <div class="stat-key">Cups Served Monthly</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="statConsistency">100%</div>
+          <div class="stat-key">Standardized Magic Taste</div>
+        </div>
+      </div>
+
+      <!-- Interactive Franchise Locator -->
+      <div class="locator-wrap">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">FRANCHISE NETWORK</span>
+            <h2 class="section-heading">Find a Magic outlet near you.</h2>
+          </div>
+          <span class="mono" id="outletCountLabel" style="font-size:12px; color:#eab864;">Showing 9 featured outlets</span>
+        </div>
+
+        <div class="locator-controls">
+          <input type="search" id="outletSearch" class="search-input" placeholder="Search city, area, or outlet..." aria-label="Search franchises by city or area" />
+          <div class="filter-pills" id="outletFilters"></div>
+        </div>
+
+        <div class="outlets-grid" id="outletsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ACT 6: Partner With Us / Own a Magic Franchise -->
+    <section id="partnerSection" aria-label="Franchise Opportunity">
+      <div class="partner-container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker">FRANCHISE PARTNERSHIP</span>
+            <h2 class="section-heading">Bring the Magic ritual to your city.</h2>
+          </div>
+          <p style="max-width:380px; font-size:13.5px; color:rgba(255,245,232,0.72);">
+            Turnkey brass-craft equipment, centralized estate roasting &amp; premix supply, and full barista training built for high repeat footfall.
+          </p>
+        </div>
+
+        <div class="models-grid" id="modelsGrid"></div>
+
+        <div class="inquiry-box" id="franchiseFormWrap">
+          <div>
+            <span class="section-kicker">DIRECT PARTNER DESK</span>
+            <h3 class="section-heading" style="font-size:clamp(1.8rem,3vw,2.5rem);">Apply for a Magic Franchise</h3>
+            <p style="margin-top:12px; font-size:13.5px; line-height:1.65; color:rgba(255,245,232,0.75);">
+              Share your target city and preferred format. Our franchise expansion team sends the complete unit-economics deck, floor plan, and tasting invite directly on WhatsApp.
+            </p>
+            <div style="margin-top:20px; display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:#fde68a;">
+              <span id="contactPhoneText">Phone / WhatsApp: +91 98000 00000</span>
+              <span id="contactEmailText">Email: franchise@magicteaandcoffee.com</span>
+            </div>
+          </div>
+
+          <form class="inquiry-form" id="franchiseInquiryForm">
+            <div class="form-field">
+              <label for="fName">Full Name</label>
+              <input type="text" id="fName" required placeholder="e.g. Rohan Deshmukh" />
+            </div>
+            <div class="form-field">
+              <label for="fPhone">WhatsApp / Phone</label>
+              <input type="tel" id="fPhone" required placeholder="e.g. +91 98XXXXXXXX" />
+            </div>
+            <div class="form-field">
+              <label for="fCity">Target City &amp; Area</label>
+              <input type="text" id="fCity" required placeholder="e.g. Pune — Kothrud" />
+            </div>
+            <div class="form-field">
+              <label for="fFormat">Preferred Format</label>
+              <select id="fFormat">
+                <option value="Magic Express Kiosk">Magic Express Kiosk (120–200 sq.ft)</option>
+                <option value="Magic Signature Café">Magic Signature Café (450–900 sq.ft)</option>
+                <option value="Magic Highway & Campus Hub">Magic Highway &amp; Campus Hub (250–400 sq.ft)</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label for="fNotes">Property / Space Details (Optional)</label>
+              <textarea id="fNotes" rows="2" placeholder="Own shop or rented? Approximate carpet area or high-street landmark..."></textarea>
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn-gold-pill">Send Franchise Application via WhatsApp →</button>
+            </div>
+            <div class="inquiry-status" id="inquiryStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ACT 7: Minimal 3-Column Dark Footer -->
+  <footer id="siteFooter">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-mark" style="background:transparent; border:none; padding:0;">
+          <span class="brand-emblem">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6Z" />
+              <path d="M16 12h2a2 2 0 0 1 0 4h-2" />
+            </svg>
+          </span>
+          <span class="brand-wordmark">
+            <strong>MAGIC</strong>
+            <span>TEA &amp; COFFEE</span>
+          </span>
+        </div>
+        <p style="margin-top:14px; max-width:290px; font-size:13px; color:rgba(255,245,232,0.62);">
+          Rooted in Indian coffee hills and Assam tea estates — poured fresh in brass across 45+ franchises.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-links">
+          <li><a href="#ritualStage">The Ritual</a></li>
+          <li><a href="#packsSection">The Packs</a></li>
+          <li><a href="#franchisesSection">Franchise Locator</a></li>
+          <li><a href="#partnerSection">Partner With Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Blends &amp; Scale</div>
+        <ul class="footer-links">
+          <li>Filter Coffee Reserve</li>
+          <li>Royal Masala Chai</li>
+          <li>Malabar Cold Brew</li>
+          <li><button type="button" id="replayIntroBtn">Replay Estate Intro</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <button type="button" id="backToTopBtn" class="back-top-btn">Back to Top ↑</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Magic Tea &amp; Coffee Company. Crafted in Brass.</span>
+      <span id="footerHq">Pune &amp; Coorg, India</span>
+    </div>
+  </footer>
+
+  <!-- Retail Pack / Bulk Order Modal -->
+  <div id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeOrderModalBtn" aria-label="Close modal">✕</button>
+      <span class="section-kicker">RETAIL &amp; WHOLESALE</span>
+      <h3 class="serif" id="modalTitle" style="font-size:30px; margin-top:6px;">Order Magic Blend</h3>
+      <p id="modalPackSummary" style="margin-top:6px; font-size:13px; color:rgba(255,245,232,0.72);"></p>
+
+      <form id="packOrderForm" style="margin-top:18px; display:flex; flex-direction:column; gap:12px;">
+        <div class="form-field">
+          <label for="oQty">Quantity / Pack Count</label>
+          <select id="oQty">
+            <option value="1 Pack (Trial)">1 Pack (Trial)</option>
+            <option value="3 Packs (Family Value)">3 Packs (Family Value)</option>
+            <option value="Franchise / Café Bulk Carton (20+ Packs)">Franchise / Café Bulk Carton (20+ Packs)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="oCity">Delivery City</label>
+          <input type="text" id="oCity" required placeholder="e.g. Bengaluru" />
+        </div>
+        <button type="submit" class="btn-gold-pill" style="margin-top:6px;">Order via WhatsApp Desk →</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./scene3d.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

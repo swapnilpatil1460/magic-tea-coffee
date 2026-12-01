@@ -1,0 +1,277 @@
+{
+  "brand": {
+    "name": "Magic Tea & Coffee",
+    "short_name": "MAGIC",
+    "tagline": "Rooted in heritage, brewed for every corner.",
+    "subline": "Artisan South Indian filter coffee & slow-simmered masala chai — crafted in brass and scaled across India.",
+    "founded": "2012",
+    "eyebrow": "FROM INDIAN ESTATES TO YOUR CUP",
+    "whatsapp_number": "919800000000",
+    "phone": "+91 98000 00000",
+    "email": "franchise@magicteaandcoffee.com",
+    "hq": "Pune & Coorg, India"
+  },
+  "stats": {
+    "franchises": "45+",
+    "cities": "18",
+    "monthly_cups": "2.4M+",
+    "consistency": "100%"
+  },
+  "rituals": {
+    "chai": {
+      "label": "Magic Masala Chai",
+      "vessel": "Brass Kettle → Terracotta Kulhad",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Simmered in brass,\nas it always was.",
+          "desc": "Upper Assam leaf, crushed green cardamom, and warm ginger slow-steeped in heavy brass until the aroma fills the counter."
+        },
+        {
+          "num": "02",
+          "title": "First,\na slow tilt.",
+          "desc": "The kettle lifts above the clay kulhad. Height brings oxygen into the brew, waking the spice oils before the first drop lands."
+        },
+        {
+          "num": "03",
+          "title": "Then the\nmagic pour.",
+          "desc": "An unbroken golden-amber ribbon arcs through the air — cooling gently while locking in creamy milk body and cardamom warmth."
+        },
+        {
+          "num": "04",
+          "title": "Velvet froth,\nand warm silence.",
+          "desc": "Micro-foam crowns the kulhad rim. Consistent across every Magic franchise from dawn rush to midnight chai."
+        }
+      ]
+    },
+    "coffee": {
+      "label": "Magic Filter Coffee",
+      "vessel": "Brass Tumbler → Davara",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Served in brass,\nas it always was.",
+          "desc": "Tumbler and davara, piping hot to hold. 80:20 Coorg Arabica & chicory slow-dripped for rich, syrupy decoction."
+        },
+        {
+          "num": "02",
+          "title": "First,\na slow tilt.",
+          "desc": "The tumbler is raised high above the davara. The higher the pull, the richer the crema and natural sweetness."
+        },
+        {
+          "num": "03",
+          "title": "Then the\nmetre pour.",
+          "desc": "One continuous dark-amber stream falls cleanly, marrying slow-dripped decoction with velvety farm-fresh milk."
+        },
+        {
+          "num": "04",
+          "title": "Froth,\nand then silence.",
+          "desc": "A thick, golden honeycomb foam settles at the brim. Nothing added. Only pure Magic roast, pour, and patience."
+        }
+      ]
+    }
+  },
+  "packs": [
+    {
+      "id": "filter-coffee",
+      "name": "Magic Filter Coffee Reserve",
+      "subtitle": "80% Coorg Arabica · 20% Roasted Chicory",
+      "badge": "SIGNATURE BREW",
+      "price": "₹449",
+      "weight": "500 g",
+      "origin": "Coorg & Chikmagalur Estates",
+      "roast": "Medium-Dark Artisanal Roast",
+      "notes": "Caramel, roasted hazelnut, dark cacao finish",
+      "image": "./assets/pack-coffee.jpg",
+      "accent": "#b45309",
+      "particle_mode": "coffee"
+    },
+    {
+      "id": "masala-chai",
+      "name": "Magic Royal Masala Chai",
+      "subtitle": "Upper Assam CTC · Whole Spice Infusion",
+      "badge": "FRANCHISE BESTSELLER",
+      "price": "₹399",
+      "weight": "500 g",
+      "origin": "Dibrugarh, Assam & Idukki Spices",
+      "roast": "Slow-Withered Orthodox & CTC",
+      "notes": "Green cardamom, Malabar ginger, cinnamon bark",
+      "image": "./assets/pack-chai.jpg",
+      "accent": "#c2410c",
+      "particle_mode": "tea"
+    },
+    {
+      "id": "cold-brew",
+      "name": "Malabar Emerald & Cold Brew",
+      "subtitle": "Shade-Grown Single Estate · Café Blend",
+      "badge": "COLD & CRAFT",
+      "price": "₹499",
+      "weight": "250 g",
+      "origin": "Nilgiris & Western Ghats",
+      "roast": "Light-Medium Crisp Extraction",
+      "notes": "Floral jasmine, toasted almond, honeyed finish",
+      "image": "./assets/pack-coldbrew.jpg",
+      "accent": "#15803d",
+      "particle_mode": "mixed"
+    }
+  ],
+  "story_cards": [
+    {
+      "title": "Rooted in\nIndian Estates.",
+      "body": "Direct partnerships across Coorg coffee hills and Upper Assam tea gardens ensure every batch arrives fresh, aromatic, and traceable.",
+      "image": "./assets/estate-harvest.jpg"
+    },
+    {
+      "title": "Grown in\nthe shade.",
+      "body": "Beneath tall silver-oak canopies, cherries and tea leaves mature slowly — building natural sweetness without bitterness.",
+      "image": "./assets/estate-shade.jpg"
+    },
+    {
+      "title": "Served across\n45+ franchises.",
+      "body": "Centralized roasting, standardized brass-brew SOPs, and zero-wastage supply mean the exact same Magic cup in every city.",
+      "image": "./assets/franchise-cafe.jpg"
+    }
+  ],
+  "outlets": [
+    {
+      "id": "pune-fc",
+      "name": "Magic Café — FC Road Flagship",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "format": "Flagship Café",
+      "address": "Fergusson College Road, Near Goodluck Chowk, Pune",
+      "hours": "7:00 AM – 11:30 PM",
+      "signature": "Brass Filter Coffee & Kulhad Chai"
+    },
+    {
+      "id": "kolhapur-rajarampuri",
+      "name": "Magic Chai House — Rajarampuri",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "format": "Flagship Café",
+      "address": "3rd Lane, Rajarampuri Main Road, Kolhapur",
+      "hours": "6:30 AM – 11:00 PM",
+      "signature": "Gud Masala Chai & Bun Maska"
+    },
+    {
+      "id": "bengaluru-indiranagar",
+      "name": "Magic Coffee Bar — Indiranagar",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "format": "Flagship Café",
+      "address": "100 Feet Road, HAL 2nd Stage, Indiranagar, Bengaluru",
+      "hours": "7:00 AM – 11:00 PM",
+      "signature": "Metre-Pour Coorg Filter Coffee"
+    },
+    {
+      "id": "mumbai-bandra",
+      "name": "Magic Express — Bandra West",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "format": "Express Kiosk",
+      "address": "Hill Road Promenade, Bandra West, Mumbai",
+      "hours": "7:30 AM – 11:30 PM",
+      "signature": "Iced Filter Cold Brew & Kadak Chai"
+    },
+    {
+      "id": "hyderabad-hitech",
+      "name": "Magic Tech Park Hub — HITEC City",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "format": "Express Kiosk",
+      "address": "Cyber Towers Concourse, HITEC City, Hyderabad",
+      "hours": "7:00 AM – 10:00 PM",
+      "signature": "Irani-Style Magic Chai & Espresso"
+    },
+    {
+      "id": "nashik-college",
+      "name": "Magic Tea & Coffee — College Road",
+      "city": "Nashik",
+      "state": "Maharashtra",
+      "format": "Flagship Café",
+      "address": "Opp. BYK College Gate, College Road, Nashik",
+      "hours": "7:00 AM – 11:00 PM",
+      "signature": "Adrak Elaichi Kulhad & Cold Coffee"
+    },
+    {
+      "id": "ahmedabad-sghighway",
+      "name": "Magic Highway Lounge — SG Highway",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "format": "Highway Hub",
+      "address": "Sindhu Bhavan Cross Road, SG Highway, Ahmedabad",
+      "hours": "6:00 AM – 1:00 AM",
+      "signature": "Rajwadi Masala Chai & Retail Packs"
+    },
+    {
+      "id": "chennai-adyar",
+      "name": "Magic Brass Filter — Adyar",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "format": "Express Kiosk",
+      "address": "LB Road Corner, Near Adyar Depot, Chennai",
+      "hours": "6:00 AM – 10:30 PM",
+      "signature": "Traditional Davara Filter Kaapi"
+    },
+    {
+      "id": "surat-vesu",
+      "name": "Magic Café — Vesu Square",
+      "city": "Surat",
+      "state": "Gujarat",
+      "format": "Flagship Café",
+      "address": "VIP Road, Vesu Canal Walkway, Surat",
+      "hours": "7:30 AM – 12:00 AM",
+      "signature": "Hazelnut Cold Coffee & Masala Chai"
+    }
+  ],
+  "franchise_models": [
+    {
+      "id": "express-kiosk",
+      "name": "Magic Express Kiosk",
+      "badge": "MOST POPULAR",
+      "area": "120 – 200 sq. ft.",
+      "investment": "₹4.5L – ₹6.5L",
+      "roi_window": "8 – 12 Months",
+      "gross_margin": "58% – 64%",
+      "best_for": "IT Parks, Metro Stations, Malls & High-Street Corners",
+      "includes": [
+        "Compact automated brass-finish chai & filter coffee station",
+        "Zero-chef standardized premix & decoction supply",
+        "7-day barista training & launch marketing kit",
+        "Cloud POS & centralized inventory auto-reorder"
+      ]
+    },
+    {
+      "id": "signature-cafe",
+      "name": "Magic Signature Café",
+      "badge": "FLAGSHIP FORMAT",
+      "area": "450 – 900 sq. ft.",
+      "investment": "₹11L – ₹16L",
+      "roi_window": "12 – 16 Months",
+      "gross_margin": "60% – 66%",
+      "best_for": "Prime High Streets, University Hubs & Lifestyle Plazas",
+      "includes": [
+        "Complete warm terracotta & brass architectural interior blueprint",
+        "Live metre-pour theatre counter + full snack & bakery pairing menu",
+        "Dedicated retail wall for Magic Coffee & Masala Chai pouches",
+        "Territory protection + ongoing regional brand campaigns"
+      ]
+    },
+    {
+      "id": "highway-hub",
+      "name": "Magic Highway & Campus Hub",
+      "badge": "HIGH VOLUME",
+      "area": "250 – 400 sq. ft.",
+      "investment": "₹7.5L – ₹10L",
+      "roi_window": "10 – 14 Months",
+      "gross_margin": "59% – 65%",
+      "best_for": "Expressways, Fuel Plazas, Hospitals & College Campuses",
+      "includes": [
+        "24x7 rapid-dispense multi-boiler setup for peak rush throughput",
+        "Grab-and-go kulhad chai, cold brew bottles & gift hampers",
+        "End-to-end site audit, vendor setup & QA mystery audits",
+        "Zero royalty on retail pouch sales at the counter"
+      ]
+    }
+  ]
+}
